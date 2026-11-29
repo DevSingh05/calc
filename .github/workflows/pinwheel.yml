@@ -1,0 +1,45 @@
+name: pinwheel
+on:
+  workflow_dispatch:
+    inputs:
+      k:      {description: "minimum period a1", required: true}
+      P:      {description: "largest period in the prefix (at most 80)", required: true}
+      N:      {description: "largest number of tasks", required: true}
+      jobs:   {description: "number of jobs (4 shards each)", required: true, default: "60"}
+run-name: pinwheel a1=${{ inputs.k }} P=${{ inputs.P }} N=${{ inputs.N }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.m.outputs.ids }}
+    steps:
+      - id: m
+        run: echo "ids=[$(seq -s, 0 $(( ${{ inputs.jobs }} - 1 )))]" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: search
+        run: |
+          cc -O2 -o search pinwheel/search.c
+          S=$(( ${{ inputs.jobs }} * 4 ))
+          for i in 0 1 2 3; do
+            ./search ${{ inputs.k }} ${{ inputs.P }} ${{ inputs.N }} $(( ${{ matrix.id }} * 4 + i )) $S > out$i.txt 2>&1 &
+          done
+          wait
+      - name: report
+        if: always()
+        run: |
+          cat out*.txt > log.txt || true
+          { echo "### a1=${{ inputs.k }} job ${{ matrix.id }}"; cat log.txt | tail -20; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinwheel_${{ inputs.k }}_${{ inputs.P }}_${{ inputs.N }}_${{ matrix.id }}
+          path: log.txt

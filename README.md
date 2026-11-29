@@ -11,3 +11,12 @@ verified separately) and uploads its log and the new probable-prime exponent pai
     gh workflow run hunt -f task=A234337_a3 -f start=32000 -f step=100 -f jobs=20
 
 `hunt/*.primes` holds exponent pairs already known to give probable primes.
+
+## pinwheel
+
+`pinwheel/search.c` enumerates pinwheel scheduling instances with minimum period a1 whose density is
+within the conjectured bound 1 − (a1 − 1)/(a1(a1 + 1)) and reports any that it cannot schedule
+(candidates, to be confirmed with `pinwheel/check.c`). See
+[pinwheel-density-counterexample](https://github.com/DevSingh05/pinwheel-density-counterexample).
+
+    gh workflow run pinwheel -f k=5 -f P=80 -f N=10 -f jobs=60
