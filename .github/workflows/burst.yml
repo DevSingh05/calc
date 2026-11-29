@@ -1,0 +1,47 @@
+name: burst
+on:
+  workflow_dispatch:
+    inputs:
+      q:      {description: "field size", required: true}
+      r:      {description: "redundancy", required: true}
+      seed0:  {description: "first seed", required: true, default: "1"}
+      jobs:   {description: "number of jobs (4 seeds each)", required: true, default: "9"}
+run-name: burst q=${{ inputs.q }} r=${{ inputs.r }} seeds from ${{ inputs.seed0 }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.m.outputs.ids }}
+    steps:
+      - id: m
+        run: echo "ids=[$(seq -s, 0 $(( ${{ inputs.jobs }} - 1 )))]" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: search
+        run: |
+          pip install -q python-sat
+          for i in 0 1 2 3; do
+            s=$(( ${{ inputs.seed0 }} + ${{ matrix.id }} * 4 + i ))
+            ( timeout 19800 python burst/sat.py ${{ inputs.q }} ${{ inputs.r }} $s > out$i.txt 2>&1
+              grep -q COLUMNS out$i.txt && python burst/check.py ${{ inputs.q }} < out$i.txt >> out$i.txt 2>&1 ) &
+          done
+          wait || true
+      - name: report
+        if: always()
+        run: |
+          for i in 0 1 2 3; do echo "--- seed slot $i"; cat out$i.txt; done > log.txt || true
+          { echo "### q=${{ inputs.q }} r=${{ inputs.r }} job ${{ matrix.id }}"; cut -c1-300 log.txt | tail -30; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: burst_${{ inputs.q }}_${{ inputs.r }}_${{ inputs.seed0 }}_${{ matrix.id }}
+          path: log.txt
