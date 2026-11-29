@@ -1,4 +1,4 @@
-# sun-search
+# calc
 
 Search scripts for a family of conjectures of Zhi-Wei Sun in the OEIS (A234337, A234359 and
 relatives): for every n, some number of the form a^x + a^y − 1, with x and y given by Euler's
