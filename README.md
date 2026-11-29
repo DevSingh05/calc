@@ -1,0 +1,13 @@
+# sun-search
+
+Search scripts for a family of conjectures of Zhi-Wei Sun in the OEIS (A234337, A234359 and
+relatives): for every n, some number of the form a^x + a^y − 1, with x and y given by Euler's
+totient, should be prime. `hunt2.py` looks for an n where none is.
+
+The `hunt` workflow splits a range of n over parallel GitHub Actions jobs. Each job prints
+`ZERO ... n=...` if it finds an n with no probable prime (a candidate counterexample, to be
+verified separately) and uploads its log and the new probable-prime exponent pairs it found.
+
+    gh workflow run hunt -f task=A234337_a3 -f start=32000 -f step=100 -f jobs=20
+
+`hunt/*.primes` holds exponent pairs already known to give probable primes.

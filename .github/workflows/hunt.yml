@@ -1,0 +1,47 @@
+name: hunt
+on:
+  workflow_dispatch:
+    inputs:
+      task:  {description: "A234337_a3, A234337_a4 or A234359_a8", required: true}
+      start: {description: "first n", required: true}
+      step:  {description: "n per job", required: true, default: "100"}
+      jobs:  {description: "number of jobs (at most 256)", required: true, default: "20"}
+run-name: ${{ inputs.task }} from ${{ inputs.start }}, ${{ inputs.jobs }} x ${{ inputs.step }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      starts: ${{ steps.m.outputs.starts }}
+    steps:
+      - id: m
+        run: echo "starts=[$(seq -s, ${{ inputs.start }} ${{ inputs.step }} $(( ${{ inputs.start }} + ${{ inputs.step }} * (${{ inputs.jobs }} - 1) )))]" >> "$GITHUB_OUTPUT"
+  hunt:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        n0: ${{ fromJSON(needs.plan.outputs.starts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy gmpy2 sympy
+      - name: search
+        run: |
+          cp hunt/${{ inputs.task }}.primes before.primes
+          python hunt2.py ${{ inputs.task }} ${{ matrix.n0 }} $(( ${{ matrix.n0 }} + ${{ inputs.step }} )) 4 | tee log.txt
+          echo DONE >> log.txt
+      - name: report
+        if: always()
+        run: |
+          comm -13 <(sort before.primes) <(sort hunt/${{ inputs.task }}.primes) > new.primes || true
+          { echo "### ${{ inputs.task }} n = ${{ matrix.n0 }}"; grep -E "ZERO|DONE" log.txt || echo "not finished"; tail -1 log.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.task }}_${{ matrix.n0 }}
+          path: |
+            log.txt
+            new.primes
