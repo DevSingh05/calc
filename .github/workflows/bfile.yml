@@ -1,0 +1,32 @@
+name: bfile
+on:
+  workflow_dispatch:
+    inputs:
+      nmax:   {description: "largest n", required: true, default: "10000"}
+      mod:    {description: "number of shards (k mod this)", required: true, default: "64"}
+      shards: {description: "JSON list of residues to run", required: true}
+run-name: A234360 b-file to ${{ inputs.nmax }}, shards ${{ inputs.shards }} of ${{ inputs.mod }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        r: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q gmpy2
+      - name: compute
+        run: |
+          touch bfile/done_a234360.txt
+          timeout 330m python bfile/a234360.py ${{ inputs.nmax }} ${{ inputs.mod }} ${{ matrix.r }} out.txt bfile/done_a234360.txt | tee log.txt || true
+          { echo "### shard ${{ matrix.r }}"; grep -c DONE out.txt; grep "SHARD COMPLETE" log.txt || echo "not finished"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a234360_${{ inputs.mod }}_${{ matrix.r }}
+          path: out.txt
