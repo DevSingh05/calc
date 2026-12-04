@@ -3,7 +3,7 @@
 The number tested depends only on (k, e) with e = phi(n-k), so each distinct pair is tested once.
 Usage: python a234360.py NMAX MOD RES OUTFILE [DONEFILE] -> for each k = RES mod MOD writes "k e" per (probable) prime, then "DONE k"
        python a234360.py NMAX assemble FILES...  -> prints the b-file
-Primality: trial division by primes < 2^20 (via gcd), then a strong base-2 test, then gmpy2.is_prime (BPSW-type) on survivors.
+Primality: trial division by primes < 2^20 (< 2^26 for numbers over 30000 bits), via gcd, then a strong base-2 test, then gmpy2.is_prime (BPSW-type) on survivors.
 """
 import sys, math, gmpy2
 from gmpy2 import mpz
@@ -15,29 +15,39 @@ def phis(n):
             for j in range(i, n + 1, i): p[j] -= p[j] // i
     return p
 
-def chunks():
-    sieve = bytearray([1]) * (1 << 20); out = []; cur = mpz(1)
-    for i in range(2, 1 << 20):
+def chunks(lo=2, hi=1 << 20, bits=4000):
+    """Products of the primes in [lo, hi), each about `bits` bits long."""
+    sieve = bytearray([1]) * hi; out = []; cur = mpz(1)
+    for i in range(2, hi):
         if sieve[i]:
-            sieve[i*i::i] = bytearray(len(sieve[i*i::i]))
+            if i * i < hi: sieve[i*i::i] = bytearray(len(sieve[i*i::i]))
+            if i < lo: continue
             cur *= i
-            if cur.bit_length() > 4000: out.append(cur); cur = mpz(1)
+            if cur.bit_length() > bits: out.append(cur); cur = mpz(1)
     out.append(cur); return out
 
-def is_p(k, e, CH):
+CH = CH2 = None
+def is_p(k, e):
+    """Trial division below 2^20 always; below 2^26 too when the number is big enough for that to pay."""
+    global CH, CH2
+    if CH is None: CH = chunks()
     b = k + 1
     if e * math.log2(b) < 64:
         return gmpy2.is_prime(mpz(b) ** e + k)
     for M in CH:
         if gmpy2.gcd(gmpy2.powmod(b, e, M) + k, M) != 1: return False
+    if e * math.log2(b) > 30000:
+        if CH2 is None: CH2 = chunks(1 << 20, 1 << 26)
+        for M in CH2:
+            if gmpy2.gcd(gmpy2.powmod(b, e, M) + k, M) != 1: return False
     N = mpz(b) ** e + k
     return gmpy2.is_strong_prp(N, 2) and gmpy2.is_prime(N)
 
 def one(args):
     nmax, k = args
-    ph = phis(nmax); CH = chunks()
+    ph = phis(nmax)
     es = sorted({ph[m] for m in range(1, nmax - k + 1)})
-    return k, [e for e in es if is_p(k, e, CH)]
+    return k, [e for e in es if is_p(k, e)]
 
 def work(nmax, mod, res, out, donefile=None):
     """All k = res (mod `mod`), 1 <= k < nmax, skipping k already listed as DONE in donefile. Resumable per k."""
