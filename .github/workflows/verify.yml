@@ -1,0 +1,25 @@
+name: verify
+on:
+  workflow_dispatch:
+    inputs:
+      a:      {required: true, default: "8"}
+      file:   {required: true}
+      shards: {required: true, default: "10"}
+run-name: verify ${{ inputs.file }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        j: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q gmpy2
+      - run: python verify_exhaust.py ${{ inputs.a }} ${{ inputs.file }} ${{ inputs.shards }} ${{ matrix.j }} | tee log.txt; tail -1 log.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "verify_${{ matrix.j }}", path: log.txt}
