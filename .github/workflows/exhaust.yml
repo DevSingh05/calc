@@ -1,0 +1,31 @@
+name: exhaust
+on:
+  workflow_dispatch:
+    inputs:
+      task:   {description: "hunt task", required: true, default: "A234359_a8"}
+      n:      {description: "the n to exhaust", required: true}
+      shards: {description: "number of shards", required: true, default: "10"}
+      list:   {description: "JSON list of shard numbers", required: true, default: "[0,1,2,3,4,5,6,7,8,9]"}
+run-name: exhaust ${{ inputs.task }} n=${{ inputs.n }} shards ${{ inputs.list }} of ${{ inputs.shards }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        j: ${{ fromJSON(inputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy gmpy2 sympy
+      - name: compute
+        run: |
+          timeout 330m python exhaust.py ${{ inputs.task }} ${{ inputs.n }} ${{ inputs.shards }} ${{ matrix.j }} out.txt | tee log.txt || true
+          { echo "### n=${{ inputs.n }} shard ${{ matrix.j }}"; grep -E "PRIME|SHARD COMPLETE" log.txt || echo "not finished"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exhaust_${{ inputs.task }}_${{ inputs.n }}_${{ matrix.j }}
+          path: out.txt
