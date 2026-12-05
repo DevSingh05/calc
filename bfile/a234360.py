@@ -5,7 +5,7 @@ Usage: python a234360.py NMAX MOD RES OUTFILE [DONEFILE] -> for each k = RES mod
        python a234360.py NMAX assemble FILES...  -> prints the b-file
 Primality: trial division by primes < 2^20 (< 2^26 for numbers over 30000 bits), via gcd, then a strong base-2 test, then gmpy2.is_prime (BPSW-type) on survivors.
 """
-import sys, math, gmpy2
+import sys, os, math, gmpy2
 from gmpy2 import mpz
 
 def phis(n):
@@ -58,7 +58,7 @@ def work(nmax, mod, res, out, donefile=None):
         except FileNotFoundError: pass
     ks = [k for k in range(1, nmax) if k % mod == res and k not in done]
     ks.sort(key=lambda k: -min(k, nmax - k))          # heaviest first is not needed; just mix
-    with Pool() as pool, open(out, 'a') as f:
+    with Pool(int(os.environ.get("NP", 0)) or None) as pool, open(out, "a") as f:
         for k, es in pool.imap_unordered(one, [(nmax, k) for k in ks]):
             for e in es: f.write(f"{k} {e}\n")
             f.write(f"DONE {k}\n"); f.flush()
