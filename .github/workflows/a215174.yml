@@ -41,7 +41,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: search
         run: |
-          gcc -O2 -o a215174/a215174 a215174/a215174.c
+          gcc -O2 -o a215174/a215174 a215174/a215174.c -lm
+          ./a215174/a215174 10 400000000000000 | grep -F "a(n)=315801084250730 (mod 10 = 0)"   # self-test: a(10)
           timeout 330m ./a215174/a215174 ${{ inputs.n }} ${{ matrix.s.hi }} ${{ matrix.s.lo }} 2>&1 | tee out.txt || true
       - name: report
         if: always()

@@ -15,7 +15,7 @@ The program enumerates every such candidate in (LO, HI] by depth-first search ov
 builds all 2^(n-2) primitive representations k = u^2 + v^2 from the Gaussian factors, and counts those with
 |u+v| and |u-v| both prime (deterministic Miller-Rabin below 2^64); m is valid when the count is exactly 1.
 
-    cc -O2 -o a215174 a215174.c
+    cc -O2 -o a215174 a215174.c -lm
     ./a215174 12 HI LO          # tests every candidate m with LO < m <= HI
     ./a215174 12 HI LO count    # only counts the candidates (seconds), to size slices
 
@@ -41,7 +41,7 @@ Cost for n = 12: about 0.4 ms per candidate on an Apple M-series core; (4.6e19, 
   complete, and every earlier slice down to 4.6e19 printed `SLICE COMPLETE` with no `VALID` line.
 - The mod 10 conjecture is refuted by a(12) not ending in 0 only under the same condition: every smaller
   candidate must have been ruled out.
-- Re-check any hit independently before believing it: `cc -O2 -o check check.c && ./check m` factorises m by
+- Re-check any hit independently before believing it: `cc -O2 -o check check.c -lm && ./check m` factorises m by
   trial division and lists every x <= y with x^2 + y^2 = m by brute force over x (no Gaussian integers; minutes
   for m near 1e20). The hit stands if omega = n and exactly one pair is prime; confirm the two primes with a
   second tool (for example sympy `isprime`). `check` does not prove minimality, only the slice logs do.

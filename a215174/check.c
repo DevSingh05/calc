@@ -4,9 +4,9 @@
 #include "pt.h"
 int main(int argc,char**argv){ u128 m=0; for(const char*s=argv[1];*s;s++) m=m*10+(*s-'0');
   printf("m=%s\nfactorization:",argv[1]); int om=0; u128 t=m;
-  for(u64 p=2;(u128)p*p<=t;p++) if(t%p==0){ int e=0; while(t%p==0){t/=p;e++;} printf(" %llu^%d",p,e); om++; }
-  if(t>1){ if(t>>64){ printf(" [cofactor too large]"); } else printf(" %llu^1",(u64)t); om++; }
+  for(u64 p=2;(u128)p*p<=t;p++) if(t%p==0){ int e=0; while(t%p==0){t/=p;e++;} printf(" %llu^%d",(unsigned long long)p,e); om++; }
+  if(t>1){ if(t>>64){ printf(" [cofactor too large]"); } else printf(" %llu^1",(unsigned long long)t); om++; }
   printf("\nomega=%d\n",om); int np=0;
   for(u64 x=0;(u128)2*x*x<=m;x++){ u128 r=m-(u128)x*x; u64 y=(u64)__builtin_sqrtl((long double)r); while((u128)y*y>r)y--; while((u128)(y+1)*(y+1)<=r)y++;
-    if((u128)y*y==r){ int pp=mr(x)&&mr(y); np+=pp; printf("%llu^2 + %llu^2%s\n",x,y,pp?"  PRIME PAIR":""); } }
+    if((u128)y*y==r){ int pp=mr(x)&&mr(y); np+=pp; printf("%llu^2 + %llu^2%s\n",(unsigned long long)x,(unsigned long long)y,pp?"  PRIME PAIR":""); } }
   printf("prime pairs=%d\n",np); return 0; }

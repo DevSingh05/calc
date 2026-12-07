@@ -32,6 +32,6 @@ int main(int argc,char**argv){ n=atoi(argv[1]); X=parse(argv[2]); u64 PL=2000000
   slots=n-1; u128 mn=1; for(int j=0;j<slots-1;j++)mn*=pl[j]; if(X/2/mn+10>PL){ fprintf(stderr,"need larger PL\n"); return 1; }
   dfs1(0,1,0,X/2); u128 mn2=1; for(int j=0;j<n-1;j++)mn2*=pl[j]; if(X/mn2+10>PL){ fprintf(stderr,"type2 need larger PL\n"); return 1; } dfs2(0,1,0,X);
   u128 best=best1; if(best2&&(best==0||best2<best))best=best2;
-  printf("n=%d LO=",n); pr128(XL); printf(" HI="); pr128(X); printf("%s: type(i) candidates=%llu valid=%llu (of which 5-free: %llu) least=",countonly?" COUNT ONLY":"",cand1,valid1,validno5); pr128(best1); printf(" | least with 5|m: "); pr128(best5); printf(", least 5-free: "); pr128(bestno5);
-  printf(" | type(ii) candidates=%llu valid=%llu least=",cand2,valid2); pr128(best2); printf(" | a(n)="); pr128(best); printf(" (mod 10 = %d)\n",(int)(best%10));
+  printf("n=%d LO=",n); pr128(XL); printf(" HI="); pr128(X); printf("%s: type(i) candidates=%llu valid=%llu (of which 5-free: %llu) least=",countonly?" COUNT ONLY":"",(unsigned long long)cand1,(unsigned long long)valid1,(unsigned long long)validno5); pr128(best1); printf(" | least with 5|m: "); pr128(best5); printf(", least 5-free: "); pr128(bestno5);
+  printf(" | type(ii) candidates=%llu valid=%llu least=",(unsigned long long)cand2,(unsigned long long)valid2); pr128(best2); printf(" | a(n)="); pr128(best); printf(" (mod 10 = %d)\n",(int)(best%10));
   printf("SLICE COMPLETE "); pr128(XL); printf(" "); pr128(X); printf("\n"); return 0; }
