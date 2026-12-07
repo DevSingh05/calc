@@ -13,23 +13,16 @@ for every k from 1 to 28110.
 
 ## Status
 
-**The Lean proof is written but not yet fully checked.** The last step, `Main.lean`, needs all 52
-files of Fermat tests, and only some of them have been built so far.
+**Kernel-checked.** Every file, including all 52 files of Fermat tests, was built by the Lean kernel
+on GitHub Actions ([run 47769709848](https://github.com/DevSingh05/calc/actions/runs/47769709848),
+7 December 2026, about 5 hours on 14 machines). `Main.lean` prints
 
-| Part | Status |
-|---|---|
-| σ and φ tables equal Mathlib's definitions (`TableSpec`) | built locally, kernel-checked |
-| Every k leads to a listed N (`Cover`) | built locally, kernel-checked |
-| 10173 prime factors (`FactorsAll`) | built locally, kernel-checked |
-| Fermat tests, `Seg000`–`Seg016` (17 of 52 files) | built locally, kernel-checked |
-| Fermat tests, `Seg017`–`Seg051` (35 files) | not yet built |
-| `Main.lean` (the theorem and `#print axioms`) | not yet built |
+```
+'OeisA234963.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA234963.not_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-A full rebuild of every file on GitHub Actions is in progress (`.github/workflows/lean_a234963.yml` in this repo).
-
-So at this point the counterexample rests on the computer search (see "Independent check" below),
-and on Lean for every part except the Fermat tests that are still to be built. No claim of a
-complete kernel-checked proof is made until `lake build` has finished on everything.
+so the proof uses no `sorry`, no `native_decide` and no new axioms.
 
 ## Reading the proof
 
@@ -100,8 +93,8 @@ The Fermat tests are 25 to 30 CPU-hours in total, in 52 files `Generated/SegNNN.
 half a CPU-hour each (Apple M-series; a file needs up to 4.5 GB of memory). Two ways to run them:
 
 - `scripts/build_local.sh 4 1 51` builds files 1 to 51 four at a time, with a memory guard.
-- `.github/workflows/build.yml` builds each file in its own job, at most 20 at a time, and a last
-  job collects the compiled files and builds `Main.lean`. (Written but not run yet.)
+- `.github/workflows/lean_a234963.yml` (in the root of this repo) builds each file in its own job and a last
+  job collects the compiled files and builds `Main.lean`. This is how the proof was checked.
 
 `lake build OeisA234963.Generated.Reduced` checks the method end to end on the 200 smallest N
 (141 prime factors, 59 Fermat tests) in a few minutes.
