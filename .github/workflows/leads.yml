@@ -1,0 +1,23 @@
+# Runs one of the programs in leads/ on many argument sets in parallel.
+name: leads
+on:
+  workflow_dispatch:
+    inputs:
+      prog: {description: "program in leads/, without .c", required: true}
+      args: {description: "JSON list of argument strings, one job each", required: true}
+run-name: ${{ inputs.prog }} on ${{ inputs.args }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        a: ${{ fromJSON(inputs.args) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cc -O2 -march=native -o p leads/${{ inputs.prog }}.c -lm
+      - run: timeout 330m ./p ${{ matrix.a }} | tee out.txt; echo "EXIT $?" >> out.txt
+      - run: cat out.txt >> "$GITHUB_STEP_SUMMARY"
+        if: always()
