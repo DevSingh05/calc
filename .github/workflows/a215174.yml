@@ -1,0 +1,59 @@
+name: a215174
+on:
+  workflow_dispatch:
+    inputs:
+      n:      {description: "number of distinct prime divisors", required: true, default: "12"}
+      lo:     {description: "search m > lo", required: true, default: "46000000000000000000"}
+      hi:     {description: "search m <= hi", required: true, default: "1000000000000000000000"}
+      slices: {description: "number of jobs (at most 256)", required: true, default: "96"}
+run-name: A215174 a(${{ inputs.n }}) in (${{ inputs.lo }}, ${{ inputs.hi }}], ${{ inputs.slices }} slices
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slices: ${{ steps.m.outputs.slices }}
+    steps:
+      - id: m
+        env:
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          S: ${{ inputs.slices }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, json
+          lo, hi, s = int(os.environ["LO"]), int(os.environ["HI"]), int(os.environ["S"])
+          assert 0 <= lo < hi and 1 <= s <= 256
+          # contiguous slices (b[i], b[i+1]] of roughly equal work: boundaries equally spaced in m^1.6
+          b = [lo] + [int((lo**1.6 + (hi**1.6 - lo**1.6) * i / s) ** (1 / 1.6)) for i in range(1, s)] + [hi]
+          assert all(x < y for x, y in zip(b, b[1:]))
+          print("slices=" + json.dumps([{"i": i, "lo": str(b[i]), "hi": str(b[i + 1])} for i in range(s)]))
+          PY
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        s: ${{ fromJSON(needs.plan.outputs.slices) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: search
+        run: |
+          gcc -O2 -o a215174/a215174 a215174/a215174.c
+          timeout 330m ./a215174/a215174 ${{ inputs.n }} ${{ matrix.s.hi }} ${{ matrix.s.lo }} 2>&1 | tee out.txt || true
+      - name: report
+        if: always()
+        run: |
+          touch out.txt
+          grep VALID out.txt | sed 's/^/::warning title=A215174 hit::/' || true
+          { echo "### slice ${{ matrix.s.i }}: (${{ matrix.s.lo }}, ${{ matrix.s.hi }}]"
+            grep VALID out.txt | awk '{print $0, ($3 == "mod10=0") ? "(multiple of 10)" : "(NOT a multiple of 10)"}' || true
+            grep "^n=" out.txt || true
+            grep "SLICE COMPLETE" out.txt || echo "not finished"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a215174_n${{ inputs.n }}_${{ matrix.s.i }}_${{ matrix.s.lo }}_${{ matrix.s.hi }}
+          path: out.txt

@@ -20,3 +20,10 @@ within the conjectured bound 1 − (a1 − 1)/(a1(a1 + 1)) and reports any that 
 [pinwheel-density-counterexample](https://github.com/DevSingh05/pinwheel-density-counterexample).
 
     gh workflow run pinwheel -f k=5 -f P=80 -f N=10 -f jobs=60
+
+## a215174
+
+`a215174/` searches for a(12) of OEIS A215174 (least m with 12 distinct prime divisors that is a sum of two
+prime squares in exactly one way), split over slices of m. See `a215174/README.md`.
+
+    gh workflow run a215174 -f n=12 -f lo=46000000000000000000 -f hi=1000000000000000000000 -f slices=96
