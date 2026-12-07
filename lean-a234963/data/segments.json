@@ -1,0 +1,418 @@
+[
+ {
+  "name": "Seg000",
+  "tests": 59,
+  "minN": 3304,
+  "maxN": 5826,
+  "est_cpu_min": 0.2,
+  "est_peak_gb": 0.7
+ },
+ {
+  "name": "Seg001",
+  "tests": 1320,
+  "minN": 5868,
+  "maxN": 17046,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 1.2
+ },
+ {
+  "name": "Seg002",
+  "tests": 519,
+  "minN": 17054,
+  "maxN": 20604,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 1.4
+ },
+ {
+  "name": "Seg003",
+  "tests": 367,
+  "minN": 20608,
+  "maxN": 23056,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 1.6
+ },
+ {
+  "name": "Seg004",
+  "tests": 293,
+  "minN": 23068,
+  "maxN": 24912,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 1.8
+ },
+ {
+  "name": "Seg005",
+  "tests": 251,
+  "minN": 24914,
+  "maxN": 26541,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 1.9
+ },
+ {
+  "name": "Seg006",
+  "tests": 219,
+  "minN": 26553,
+  "maxN": 27930,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 2.1
+ },
+ {
+  "name": "Seg007",
+  "tests": 195,
+  "minN": 27933,
+  "maxN": 29362,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 2.2
+ },
+ {
+  "name": "Seg008",
+  "tests": 172,
+  "minN": 29364,
+  "maxN": 30904,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 2.4
+ },
+ {
+  "name": "Seg009",
+  "tests": 155,
+  "minN": 30927,
+  "maxN": 32264,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 2.6
+ },
+ {
+  "name": "Seg010",
+  "tests": 141,
+  "minN": 32265,
+  "maxN": 33555,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 2.7
+ },
+ {
+  "name": "Seg011",
+  "tests": 129,
+  "minN": 33572,
+  "maxN": 34782,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 2.9
+ },
+ {
+  "name": "Seg012",
+  "tests": 119,
+  "minN": 34784,
+  "maxN": 35838,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 3.0
+ },
+ {
+  "name": "Seg013",
+  "tests": 111,
+  "minN": 35840,
+  "maxN": 36911,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 3.2
+ },
+ {
+  "name": "Seg014",
+  "tests": 105,
+  "minN": 36918,
+  "maxN": 37818,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 3.3
+ },
+ {
+  "name": "Seg015",
+  "tests": 99,
+  "minN": 37832,
+  "maxN": 38724,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 3.4
+ },
+ {
+  "name": "Seg016",
+  "tests": 94,
+  "minN": 38736,
+  "maxN": 39564,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 3.5
+ },
+ {
+  "name": "Seg017",
+  "tests": 89,
+  "minN": 39568,
+  "maxN": 40434,
+  "est_cpu_min": 30.1,
+  "est_peak_gb": 3.7
+ },
+ {
+  "name": "Seg018",
+  "tests": 85,
+  "minN": 40446,
+  "maxN": 41297,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 3.8
+ },
+ {
+  "name": "Seg019",
+  "tests": 81,
+  "minN": 41298,
+  "maxN": 42126,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 3.9
+ },
+ {
+  "name": "Seg020",
+  "tests": 77,
+  "minN": 42161,
+  "maxN": 42940,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 4.0
+ },
+ {
+  "name": "Seg021",
+  "tests": 74,
+  "minN": 42947,
+  "maxN": 43732,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg022",
+  "tests": 71,
+  "minN": 43734,
+  "maxN": 44585,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg023",
+  "tests": 68,
+  "minN": 44592,
+  "maxN": 45324,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg024",
+  "tests": 66,
+  "minN": 45326,
+  "maxN": 46156,
+  "est_cpu_min": 30.4,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg025",
+  "tests": 63,
+  "minN": 46164,
+  "maxN": 47044,
+  "est_cpu_min": 30.3,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg026",
+  "tests": 60,
+  "minN": 47056,
+  "maxN": 47874,
+  "est_cpu_min": 30.3,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg027",
+  "tests": 58,
+  "minN": 47880,
+  "maxN": 48592,
+  "est_cpu_min": 30.4,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg028",
+  "tests": 56,
+  "minN": 48600,
+  "maxN": 49380,
+  "est_cpu_min": 30.4,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg029",
+  "tests": 54,
+  "minN": 49390,
+  "maxN": 50151,
+  "est_cpu_min": 30.4,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg030",
+  "tests": 52,
+  "minN": 50172,
+  "maxN": 50982,
+  "est_cpu_min": 30.4,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg031",
+  "tests": 50,
+  "minN": 51036,
+  "maxN": 52031,
+  "est_cpu_min": 30.5,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg032",
+  "tests": 48,
+  "minN": 52066,
+  "maxN": 52810,
+  "est_cpu_min": 30.5,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg033",
+  "tests": 46,
+  "minN": 52842,
+  "maxN": 53743,
+  "est_cpu_min": 30.4,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg034",
+  "tests": 44,
+  "minN": 53760,
+  "maxN": 54688,
+  "est_cpu_min": 30.3,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg035",
+  "tests": 42,
+  "minN": 54708,
+  "maxN": 55550,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg036",
+  "tests": 41,
+  "minN": 55556,
+  "maxN": 56316,
+  "est_cpu_min": 30.3,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg037",
+  "tests": 40,
+  "minN": 56320,
+  "maxN": 57366,
+  "est_cpu_min": 30.7,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg038",
+  "tests": 38,
+  "minN": 57369,
+  "maxN": 58814,
+  "est_cpu_min": 30.7,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg039",
+  "tests": 36,
+  "minN": 58896,
+  "maxN": 60172,
+  "est_cpu_min": 30.7,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg040",
+  "tests": 34,
+  "minN": 60180,
+  "maxN": 62064,
+  "est_cpu_min": 30.8,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg041",
+  "tests": 31,
+  "minN": 62140,
+  "maxN": 63422,
+  "est_cpu_min": 30.0,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg042",
+  "tests": 30,
+  "minN": 63424,
+  "maxN": 65226,
+  "est_cpu_min": 30.8,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg043",
+  "tests": 28,
+  "minN": 65268,
+  "maxN": 67122,
+  "est_cpu_min": 30.9,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg044",
+  "tests": 26,
+  "minN": 67192,
+  "maxN": 69042,
+  "est_cpu_min": 30.5,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg045",
+  "tests": 25,
+  "minN": 69150,
+  "maxN": 70942,
+  "est_cpu_min": 31.2,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg046",
+  "tests": 23,
+  "minN": 71082,
+  "maxN": 72728,
+  "est_cpu_min": 30.6,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg047",
+  "tests": 21,
+  "minN": 72936,
+  "maxN": 75162,
+  "est_cpu_min": 30.2,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg048",
+  "tests": 20,
+  "minN": 75220,
+  "maxN": 80112,
+  "est_cpu_min": 31.5,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg049",
+  "tests": 17,
+  "minN": 80188,
+  "maxN": 83302,
+  "est_cpu_min": 30.3,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg050",
+  "tests": 15,
+  "minN": 83388,
+  "maxN": 91666,
+  "est_cpu_min": 30.9,
+  "est_peak_gb": 4.1
+ },
+ {
+  "name": "Seg051",
+  "tests": 7,
+  "minN": 92374,
+  "maxN": 112450,
+  "est_cpu_min": 19.8,
+  "est_peak_gb": 4.1
+ }
+]

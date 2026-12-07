@@ -1,0 +1,86 @@
+# Kernel-checks the Lean proof in lean-a234963/ (OEIS A234963 fails at n = 28113).
+#   base  tables, cover, prime factors, sanity checks, reduced instance
+#   seg   one job per Generated/SegNNN.lean (the Fermat tests)
+#   main  collects every compiled file and builds Main.lean, then checks the printed axioms
+name: lean_a234963
+on:
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: lean-a234963
+env:
+  ELAN: https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      segs: ${{ steps.list.outputs.segs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "segs=$(ls OeisA234963/Generated | grep -E '^Seg[0-9]+\.lean$' | sed 's/\.lean$//' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sSfL $ELAN | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - run: lake build OeisA234963.Sanity OeisA234963.Generated.TableSpec OeisA234963.Generated.Cover OeisA234963.Generated.FactorsAll OeisA234963.Generated.Reduced
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: |
+            lean-a234963/.lake/build/lib/lean/OeisA234963
+            lean-a234963/.lake/build/ir/OeisA234963
+          include-hidden-files: true
+          retention-days: 14
+  seg:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        seg: ${{ fromJson(needs.plan.outputs.segs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sSfL $ELAN | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - run: /usr/bin/time -v lake build OeisA234963.Generated.${{ matrix.seg }} 2>&1 | tail -30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.seg }}
+          path: |
+            lean-a234963/.lake/build/lib/lean/OeisA234963/Generated/${{ matrix.seg }}.*
+            lean-a234963/.lake/build/ir/OeisA234963/Generated/${{ matrix.seg }}.*
+          include-hidden-files: true
+          retention-days: 14
+  main:
+    needs: [base, seg]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sSfL $ELAN | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - uses: actions/download-artifact@v4
+        with:
+          name: base
+          path: lean-a234963/.lake/build
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Seg*
+          path: lean-a234963/.lake/build
+          merge-multiple: true
+      - run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+      - run: |
+          grep -F "'OeisA234963.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log
+          grep -F "'OeisA234963.not_main' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: lean-a234963/build.log

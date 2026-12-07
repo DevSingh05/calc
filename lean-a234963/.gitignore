@@ -1,0 +1,6 @@
+.lake/
+*.log
+logs/
+__pycache__/
+# 46 MB, rebuilt by scripts/checkpoints.py; the residues are also in Generated/SegNNN.lean
+data/checkpoints.txt
